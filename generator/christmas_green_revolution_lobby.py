@@ -14,12 +14,12 @@ NAMES = [
  "minecraft:polished_diorite","minecraft:white_concrete","minecraft:calcite","minecraft:green_concrete","minecraft:lime_concrete",
  "minecraft:emerald_block","minecraft:moss_block","minecraft:mossy_stone_bricks",
  "minecraft:spruce_log","minecraft:spruce_leaves","minecraft:dark_oak_leaves",
- "minecraft:dark_prismarine","minecraft:prismarine","minecraft:cyan_concrete",
- "minecraft:cyan_stained_glass","minecraft:light_blue_stained_glass","minecraft:sea_lantern",
+ "minecraft:stone_bricks","minecraft:polished_andesite","minecraft:cyan_concrete",
+ "minecraft:cyan_stained_glass","minecraft:light_blue_stained_glass","minecraft:glowstone",
  "minecraft:lantern","minecraft:chain","minecraft:red_concrete","minecraft:red_wool",
  "minecraft:gold_block","minecraft:amethyst_block","minecraft:blue_ice","minecraft:packed_ice",
  "minecraft:water","minecraft:stone_bricks","minecraft:quartz_pillar","minecraft:iron_bars",
- "minecraft:glowstone","minecraft:oxidized_copper","minecraft:oak_leaves","minecraft:barrel",
+ "minecraft:glowstone","minecraft:spruce_planks","minecraft:oak_leaves","minecraft:barrel",
  "minecraft:bookshelf","minecraft:polished_andesite","minecraft:deepslate_tiles"
 ]
 P={n:i for i,n in enumerate(NAMES)}
@@ -264,7 +264,7 @@ for hx,hz,rx,rz,yy in [
 # PREMIUM DETAIL PASS: layered facades, structural rhythm, glass galleries and public-space dressing.
 # Palette additions are intentionally full block states for broad version compatibility.
 EXTRA = [
- "minecraft:prismarine_bricks","minecraft:dark_oak_log","minecraft:oak_planks",
+ "minecraft:stone_bricks","minecraft:dark_oak_log","minecraft:oak_planks",
  "minecraft:spruce_planks","minecraft:birch_planks","minecraft:glass",
  "minecraft:cyan_terracotta","minecraft:green_terracotta","minecraft:white_terracotta",
  "minecraft:yellow_concrete","minecraft:orange_concrete","minecraft:magenta_glazed_terracotta",
