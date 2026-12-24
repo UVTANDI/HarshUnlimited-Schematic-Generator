@@ -9,6 +9,7 @@ on:
         type: choice
         options:
           - module_02
+          - module_05
 
 permissions:
   contents: read
@@ -19,16 +20,16 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Generate Module 02
         if: inputs.module == 'module_02'
         run: python generator/generate.py
-
+      - name: Generate Module 05
+        if: inputs.module == 'module_05'
+        run: python generator/crates_plaza.py
       - name: Upload schematic artifact
         uses: actions/upload-artifact@v4
         with:
