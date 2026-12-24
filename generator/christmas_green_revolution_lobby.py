@@ -116,8 +116,8 @@ for ang in range(0,360,30):
     q=math.radians(ang)
     line(round(cx+20*math.cos(q)),round(cz+20*math.sin(q)),round(cx+49*math.cos(q)),round(cz+49*math.sin(q)),7,"sea_lantern",2)
 # central Christmas tree and stepped plinth
-for r,y,mat in [(12,7,"dark_prismarine"),(9,8,"emerald_block"),(6,9,"snow_block")]: ring(cx,cz,r,y,mat)
-spruce(cx,cz,10,36,13)
+
+
 # Four connected game-mode halls, cardinal support buildings and district pavilions.
 box_shell(67,67,24,21,5,21,"lime_concrete","dark_prismarine")
 box_shell(205,67,24,21,5,21,"green_concrete","oxidized_copper")
@@ -165,16 +165,6 @@ for z in range(20,260,24):
         if (abs(x-cx)<48 and abs(z-cz)<58): continue
         ring(x,z,5,5,"moss_block",3)
         spruce(x,z,5,15,5)
-# Tall corner and cardinal towers with green/cyan crowns.
-for tx,tz in [(18,18),(254,18),(18,256),(254,256),(136,16),(136,258),(16,137),(256,137)]:
-    cub(tx-6,tx+6,5,8,tz-6,tz+6,"stone_bricks")
-    for x,z in [(tx-4,tz-4),(tx+4,tz-4),(tx-4,tz+4),(tx+4,tz+4)]:
-        cub(x-1,x+1,9,42,z-1,z+1,"quartz_pillar")
-    cub(tx-7,tx+7,43,46,tz-7,tz+7,"dark_prismarine")
-    cub(tx-5,tx+5,47,50,tz-5,tz+5,"green_concrete")
-    cub(tx-2,tx+2,51,53,tz-2,tz+2,"sea_lantern")
-    cub(tx,tx,54,63,tz,tz,"iron_bars")
-    put(tx,64,tz,"amethyst_block")
 # Monumental southern entrance gate.
 for gx in (108,164):
     cub(gx-3,gx+3,5,39,259,263,"quartz_pillar")
@@ -250,55 +240,6 @@ for hx,hz,wall,roof in [
         cub(hx+dx-1,hx+dx+1,56,58,hz-10,hz+10,"cyan_concrete")
         cub(hx+dx,hx+dx,59,68,hz-10,hz+10,"iron_bars")
         put(hx+dx,69,hz,"sea_lantern")
-# Taller landmark towers: broad stepped bases, illuminated shafts, balconies and crowns.
-for tx,tz in [(18,18),(254,18),(18,256),(254,256),(136,16),(136,258),(16,137),(256,137)]:
-    cub(tx-8,tx+8,54,57,tz-8,tz+8,"polished_andesite")
-    for y in range(58,88):
-        # Four corner columns and alternating inset glass faces.
-        for dx,dz in [(-5,-5),(5,-5),(-5,5),(5,5)]:
-            put(tx+dx,y,tz+dz,"quartz_pillar")
-        if y%6 in (0,1):
-            cub(tx-4,tx+4,y,y,tz-4,tz-4,"cyan_stained_glass")
-            cub(tx-4,tx+4,y,y,tz+4,tz+4,"light_blue_stained_glass")
-            cub(tx-4,tx-4,y,y,tz-3,tz+3,"cyan_stained_glass")
-            cub(tx+4,tx+4,y,y,tz-3,tz+3,"light_blue_stained_glass")
-    for y in (64,73,82,88):
-        ring(tx,tz,8,y,"dark_prismarine",6)
-        ring(tx,tz,5,y+1,"green_concrete",4)
-    cub(tx-7,tx+7,89,92,tz-7,tz+7,"oxidized_copper")
-    cub(tx-5,tx+5,93,97,tz-5,tz+5,"cyan_concrete")
-    cub(tx-2,tx+2,98,102,tz-2,tz+2,"sea_lantern")
-    cub(tx-1,tx+1,103,111,tz-1,tz+1,"iron_bars")
-    put(tx,112,tz,"amethyst_block")
-# Four monumental stair towers at the plaza approaches, with open arch portals.
-for tx,tz in [(136,78),(136,196),(77,137),(195,137)]:
-    cub(tx-8,tx+8,6,8,tz-8,tz+8,"dark_prismarine")
-    for dx in (-6,6):
-        for dz in (-6,6):
-            cub(tx+dx-1,tx+dx+1,9,61,tz+dz-1,tz+dz+1,"quartz_pillar")
-    for y in range(18,60,8):
-        cub(tx-8,tx+8,y,y+1,tz-8,tz+8,"polished_andesite")
-        cub(tx-6,tx+6,y+2,y+2,tz-6,tz+6,"cyan_concrete")
-    cub(tx-9,tx+9,62,65,tz-9,tz+9,"dark_prismarine")
-    cub(tx-6,tx+6,66,69,tz-6,tz+6,"oxidized_copper")
-    cub(tx-2,tx+2,70,77,tz-2,tz+2,"sea_lantern")
-    put(tx,78,tz,"amethyst_block")
-# Vertical Christmas light strings between high landmarks and the central avenues.
-for tx,tz in [(18,18),(254,18),(18,256),(254,256)]:
-    for y in range(12,82,3):
-        put(tx,y,tz,"sea_lantern")
-    line(tx,tz,136,137,7,"cyan_concrete",1)
-# Multi-tier central plaza obelisks and raised garden terraces.
-for tx,tz in [(101,137),(171,137),(136,102),(136,172)]:
-    ring(tx,tz,9,6,"moss_block",7)
-    ring(tx,tz,6,7,"smooth_quartz",5)
-    cub(tx-3,tx+3,8,12,tz-3,tz+3,"dark_prismarine")
-    cub(tx-2,tx+2,13,31,tz-2,tz+2,"quartz_pillar")
-    for y in range(16,31,4):
-        ring(tx,tz,5,y,"cyan_concrete",4)
-    cub(tx-4,tx+4,32,34,tz-4,tz+4,"oxidized_copper")
-    cub(tx-2,tx+2,35,42,tz-2,tz+2,"sea_lantern")
-    put(tx,43,tz,"amethyst_block")
 # Interior floors, balcony bands and stair-like stepped seating inside major halls.
 for hx,hz in [(67,67),(205,67),(67,207),(205,207),(136,42),(136,232)]:
     for y in (15,24,33,42):
@@ -406,24 +347,6 @@ for hx,hz in [(136,42),(136,232)]:
     cub(hx-4,hx+4,69,74,hz-4,hz+4,"light_blue_stained_glass")
     cub(hx-2,hx+2,75,80,hz-2,hz+2,"sea_lantern")
     put(hx,81,hz,"amethyst_block")
-# Glass skybridges connect upper district roofs without turning the lobby into floating islands.
-# They are supported at both ends and run over the planted avenues.
-for x1,x2,z in [(91,181,67),(91,181,207)]:
-    cub(x1,x2,48,49,z-3,z+3,"dark_prismarine")
-    cub(x1,x2,50,50,z-2,z+2,"light_blue_stained_glass")
-    for x in range(x1,x2+1,6):
-        cub(x,x,51,54,z-3,z+3,"quartz_pillar")
-        put(x,55,z,"sea_lantern")
-    for x in (x1,x2):
-        cub(x-2,x+2,46,56,z-5,z+5,"prismarine_bricks")
-for z1,z2,x in [(91,183,67),(91,183,205)]:
-    cub(x-3,x+3,48,49,z1,z2,"dark_prismarine")
-    cub(x-2,x+2,50,50,z1,z2,"cyan_stained_glass")
-    for z in range(z1,z2+1,6):
-        cub(x-3,x+3,51,54,z,z,"quartz_pillar")
-        put(x,55,z,"sea_lantern")
-    for z in (z1,z2):
-        cub(x-5,x+5,46,56,z-2,z+2,"prismarine_bricks")
 # Grand entry stair, split landings, balustrades and flanking garden walls.
 for side in (-1,1):
     xbase=136+side*31
@@ -493,18 +416,7 @@ for tx,tz in [(22,70),(250,70),(22,204),(250,204),(70,22),(202,22),(70,252),(202
         put(px,20,pz,"red_wool")
         put(px,21,pz,"gold_block")
 # Detailed central Christmas-tree ornaments, tier bands and a starburst crown.
-for y in range(15,47,4):
-    r=max(2,13-(y-10)//3)
-    ring(cx,cz,r,y,"dark_oak_leaves",max(1,r-1))
-    for ang in range(0,360,30):
-        q=math.radians(ang)
-        px=round(cx+(r+1)*math.cos(q));pz=round(cz+(r+1)*math.sin(q))
-        put(px,y,pz,"red_wool" if ang%60==0 else "gold_block")
-        if ang%90==0: put(px,y+1,pz,"sea_lantern")
-for ang in range(0,360,45):
-    q=math.radians(ang)
-    put(cx+round(3*math.cos(q)),48,cz+round(3*math.sin(q)),"glowstone")
-    put(cx+round(5*math.cos(q)),47,cz+round(5*math.sin(q)),"gold_block")
+
 # A formal arrival forecourt with patterned medallions and low retaining walls.
 for x in range(96,177,8):
     for z in (248,266):
@@ -531,6 +443,81 @@ for z in range(12,263,6):
             put(x,6,z,"calcite")
         elif (x*3+z*5)%11==0 and min(x,272-x,z,274-z)>12:
             put(x,5,z,"moss_block")
+
+
+# OPEN PLAZA REDESIGN v1: player-first layout, no central tree and no towers.
+# Clear the central spawn bowl so it is genuinely open and unobstructed.
+for z in range(cz-27,cz+28):
+    for x in range(cx-27,cx+28):
+        if (x-cx)**2+(z-cz)**2 <= 27**2:
+            cub(x,x,7,112,z,z,"air")
+# Rebuild a broad, low-profile spawn medallion with generous clear standing room.
+ring(cx,cz,27,6,"smooth_quartz",25)
+ring(cx,cz,24,6,"cyan_concrete",23)
+ring(cx,cz,20,6,"white_concrete",19)
+ring(cx,cz,15,6,"green_concrete",14)
+ring(cx,cz,10,6,"polished_andesite",9)
+# Remove remaining vertical landmark remnants; retain the low garden and entrance architecture.
+for tx,tz in [(18,18),(254,18),(18,256),(254,256),(136,16),(136,258),(16,137),(256,137)]:
+    cub(tx-10,tx+10,8,120,tz-10,tz+10,"air")
+# Open, low-profile mode-NPC boulevard: five generous display bays, all at ground level.
+for x in (48,92,136,180,224):
+    cub(x-13,x+13,5,5,82,110,"polished_andesite")
+    cub(x-11,x+11,6,6,84,108,"smooth_quartz")
+    cub(x-8,x+8,6,6,87,105,"green_concrete")
+    # low back wall and side markers; keep the front fully accessible
+    cub(x-11,x+11,7,11,108,108,"dark_prismarine")
+    cub(x-12,x-12,7,10,87,108,"quartz_pillar")
+    cub(x+12,x+12,7,10,87,108,"quartz_pillar")
+    for dx in (-8,0,8):
+        cub(x+dx-1,x+dx+1,7,8,88,88,"cyan_concrete")
+        put(x+dx,9,88,"sea_lantern")
+# Larger functional outdoor plazas in front of crates, kits, leaderboards and events.
+# East crates plaza.
+cub(207,267,5,5,111,163,"polished_andesite")
+cub(210,264,6,6,114,160,"smooth_quartz")
+for x in range(216,260,11):
+    cub(x-3,x+3,6,6,120,126,"dark_prismarine")
+    cub(x-2,x+2,7,10,121,125,"emerald_block")
+    put(x,11,123,"sea_lantern")
+# West kits plaza.
+cub(5,65,5,5,111,163,"polished_andesite")
+cub(8,62,6,6,114,160,"smooth_quartz")
+for x in range(14,58,11):
+    cub(x-3,x+3,6,6,120,126,"dark_prismarine")
+    cub(x-2,x+2,7,10,121,125,"lime_concrete")
+    put(x,11,123,"sea_lantern")
+# South community / leaderboard square with open space for holograms and queues.
+cub(91,181,5,5,203,268,"polished_andesite")
+cub(96,176,6,6,208,263,"smooth_quartz")
+for x in (108,136,164):
+    cub(x-9,x+9,6,6,250,252,"dark_prismarine")
+    cub(x-8,x+8,7,13,252,252,"cyan_concrete")
+    for dx in (-6,-3,0,3,6):
+        put(x+dx,14,252,"sea_lantern")
+# North event / AFK garden commons: low pergolas, seats and planted edges.
+cub(91,181,5,5,8,67,"polished_andesite")
+cub(96,176,6,6,12,63,"smooth_quartz")
+for x in range(104,169,16):
+    cub(x-5,x+5,6,7,20,22,"spruce_planks")
+    cub(x-5,x-5,8,13,20,22,"quartz_pillar")
+    cub(x+5,x+5,8,13,20,22,"quartz_pillar")
+    cub(x-5,x+5,14,14,20,22,"dark_prismarine")
+    cub(x-3,x+3,8,9,48,50,"spruce_planks")
+    cub(x-2,x+2,10,11,49,49,"moss_block")
+# AFK seating nooks along the garden edge; no tall structures.
+for x in (100,120,152,172):
+    cub(x-4,x+4,6,7,54,57,"spruce_planks")
+    cub(x-3,x+3,8,9,55,56,"moss_block")
+# Keep the Christmas identity as a side-garden feature, away from spawn.
+spruce(238,238,5,18,7)
+for ang in range(0,360,45):
+    q=math.radians(ang)
+    px=round(238+9*math.cos(q));pz=round(238+9*math.sin(q))
+    put(px,17,pz,"red_wool")
+    put(px,18,pz,"gold_block")
+# Lower the visual skyline: erase any remaining spires above low rooflines in open public areas.
+# Buildings remain broad, grounded pavilions; no tower silhouettes are generated.
 
 # Encode palette and Sponge NBT v2. BlockData uses varints, one byte per palette index.
 def nname(s):
