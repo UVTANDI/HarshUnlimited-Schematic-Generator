@@ -118,15 +118,15 @@ def tag(t,k,v): return bytes([t])+n(k)+v
 def it(k,v): return tag(3,k,struct.pack(">i",v))
 def st(k,v): return tag(2,k,struct.pack(">h",v))
 def ba(k,v): return tag(7,k,struct.pack(">i",len(v))+v)
-pal=b"".join(tag(3,b,struct.pack(">i",i)) for b,i in P.items())+b"\\x00"
+pal=b"".join(tag(3,b,struct.pack(">i",i)) for b,i in P.items())+b"\x00"
 root=bytearray()
 root+=it("Version",2)+it("DataVersion",4903)
 root+=st("Width",W)+st("Height",H)+st("Length",L)
 root+=it("PaletteMax",len(PALETTE))+tag(10,"Palette",pal)
 root+=ba("BlockData",bytes(data))
 root+=tag(11,"Offset",struct.pack(">i",3)+struct.pack(">iii",0,0,0))
-root+=b"\\x00"
-raw=b"\\x0a"+n("Schematic")+bytes(root)
+root+=b"\x00"
+raw=b"\x0a"+n("Schematic")+bytes(root)
 out=Path("output/HarshUnlimited_08_War_Gate.schem")
 out.parent.mkdir(parents=True,exist_ok=True)
 out.write_bytes(gzip.compress(raw,compresslevel=6))
