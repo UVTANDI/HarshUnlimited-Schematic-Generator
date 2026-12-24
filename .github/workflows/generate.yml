@@ -14,6 +14,7 @@ on:
           - module_07
           - module_08
           - module_09
+          - full_lobby
 
 permissions:
   contents: read
@@ -28,6 +29,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install generator dependency
+        run: pip install numpy
+      - name: Generate full HarshUnlimited lobby
+        if: inputs.module == 'full_lobby'
+        run: python generator/christmas_green_revolution_lobby.py
       - name: Generate Module 02
         if: inputs.module == 'module_02'
         run: python generator/generate.py
