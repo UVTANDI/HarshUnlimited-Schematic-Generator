@@ -11,7 +11,7 @@ OUT = Path("output/HarshUnlimited_Christmas_Green_Revolution_Lobby.schem")
 NAMES = [
  "minecraft:air","minecraft:stone","minecraft:dirt","minecraft:grass_block",
  "minecraft:snow_block","minecraft:snow","minecraft:smooth_quartz","minecraft:quartz_bricks",
- "minecraft:polished_diorite","minecraft:calcite","minecraft:green_concrete","minecraft:lime_concrete",
+ "minecraft:polished_diorite","minecraft:white_concrete","minecraft:calcite","minecraft:green_concrete","minecraft:lime_concrete",
  "minecraft:emerald_block","minecraft:moss_block","minecraft:mossy_stone_bricks",
  "minecraft:spruce_log","minecraft:spruce_leaves","minecraft:dark_oak_leaves",
  "minecraft:dark_prismarine","minecraft:prismarine","minecraft:cyan_concrete",
