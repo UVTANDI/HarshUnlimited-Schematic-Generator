@@ -1,0 +1,38 @@
+name: Generate Minecraft Schematics
+
+on:
+  workflow_dispatch:
+    inputs:
+      module:
+        description: Which schematic module to generate
+        required: true
+        type: choice
+        options:
+          - module_02
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate Module 02
+        if: inputs.module == 'module_02'
+        run: python generator/generate.py
+
+      - name: Upload schematic artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HarshUnlimited-schematics
+          path: output/*.schem
+          if-no-files-found: error
+          retention-days: 30
