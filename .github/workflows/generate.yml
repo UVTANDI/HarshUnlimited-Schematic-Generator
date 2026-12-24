@@ -13,6 +13,7 @@ on:
           - module_06
           - module_07
           - module_08
+          - module_09
 
 permissions:
   contents: read
@@ -42,6 +43,9 @@ jobs:
       - name: Generate Module 08
         if: inputs.module == 'module_08'
         run: python generator/war_gate.py
+      - name: Generate Module 09
+        if: inputs.module == 'module_09'
+        run: python generator/crystal_pvp_arena.py
       - name: Upload schematic artifact
         uses: actions/upload-artifact@v4
         with:
