@@ -319,6 +319,219 @@ for hx,hz,rx,rz,yy in [
         put(hx+dx,yy+3,hz-rz,"sea_lantern")
         put(hx+dx,yy+3,hz+rz,"sea_lantern")
 
+
+# PREMIUM DETAIL PASS: layered facades, structural rhythm, glass galleries and public-space dressing.
+# Palette additions are intentionally full block states for broad version compatibility.
+EXTRA = [
+ "minecraft:prismarine_bricks","minecraft:dark_oak_log","minecraft:oak_planks",
+ "minecraft:spruce_planks","minecraft:birch_planks","minecraft:glass",
+ "minecraft:cyan_terracotta","minecraft:green_terracotta","minecraft:white_terracotta",
+ "minecraft:yellow_concrete","minecraft:orange_concrete","minecraft:magenta_glazed_terracotta",
+ "minecraft:cut_copper","minecraft:exposed_copper","minecraft:waxed_oxidized_copper",
+ "minecraft:polished_blackstone_bricks","minecraft:cracked_stone_bricks",
+ "minecraft:chiseled_quartz_block","minecraft:quartz_slab","minecraft:stone_brick_wall",
+ "minecraft:mossy_stone_brick_wall","minecraft:flowering_azalea_leaves",
+ "minecraft:azalea_leaves","minecraft:fern","minecraft:large_fern",
+ "minecraft:glow_lichen","minecraft:scaffolding","minecraft:bell",
+ "minecraft:chest","minecraft:crafting_table","minecraft:lectern",
+ "minecraft:composter","minecraft:hay_block","minecraft:blue_ice",
+ "minecraft:lightning_rod","minecraft:golden_carrot"
+]
+for nm in EXTRA:
+    if nm not in P:
+        P[nm]=len(P)
+        NAMES.append(nm)
+# Decorative façade system: pilasters, inset panels, window mullions, cornices and hanging lamps.
+def facade_detail(cx0,cz0,rx,rz,base,top,accent="cyan_concrete"):
+    for side in (-1,1):
+        xx=cx0+side*rx
+        for zoff in range(-rz+4,rz,8):
+            cub(xx-1,xx+1,base+2,top-1,cz0+zoff-1,cz0+zoff+1,"quartz_pillar")
+            for yy in range(base+5,top-2,7):
+                put(xx+side,yy,cz0+zoff,accent)
+    for side in (-1,1):
+        zz=cz0+side*rz
+        for xoff in range(-rx+4,rx,8):
+            cub(cx0+xoff-1,cx0+xoff+1,base+2,top-1,zz-1,zz+1,"quartz_pillar")
+            for yy in range(base+5,top-2,7):
+                put(cx0+xoff,yy,zz+side,accent)
+    for yy in (base+3,top-2):
+        cub(cx0-rx-2,cx0+rx+2,yy,yy+1,cz0-rz-2,cz0+rz+2,"prismarine_bricks")
+    for xoff in range(-rx+5,rx-3,10):
+        for zside in (-1,1):
+            cub(cx0+xoff-2,cx0+xoff+2,base+4,top-4,cz0+zside*rz,cz0+zside*rz,"glass")
+            for yy in range(base+4,top-3,5):
+                put(cx0+xoff,yy,cz0+zside*rz,"cyan_concrete")
+    # Suspended entrance lanterns and engraved-looking corner medallions.
+    for xoff in (-rx+4,rx-4):
+        for zoff in (-rz+4,rz-4):
+            cub(cx0+xoff-1,cx0+xoff+1,top,top+3,cz0+zoff-1,cz0+zoff+1,"chain")
+            put(cx0+xoff,top-1,cz0+zoff,"sea_lantern")
+            put(cx0+xoff,top+4,cz0+zoff,"lantern")
+# Apply the detailing to every principal public building.
+for args in [
+ (67,67,24,21,5,26,"cyan_concrete"),
+ (205,67,24,21,5,26,"lime_concrete"),
+ (67,207,24,21,5,26,"cyan_concrete"),
+ (205,207,24,21,5,26,"lime_concrete"),
+ (136,42,30,18,5,30,"cyan_concrete"),
+ (136,232,30,18,5,28,"lime_concrete"),
+ (237,137,18,28,5,23,"cyan_concrete"),
+ (35,137,18,28,5,23,"lime_concrete")
+]:
+    facade_detail(*args)
+# Add deep roof profiles and layered corner pavilions to the mode halls.
+for hx,hz in [(67,67),(205,67),(67,207),(205,207)]:
+    for y,rad,mat in [(54,21,"prismarine_bricks"),(56,19,"oxidized_copper"),(58,16,"dark_prismarine")]:
+        ring(hx,hz,rad,y,mat,rad-2)
+    for dx in (-16,-8,0,8,16):
+        for dz in (-13,13):
+            cub(hx+dx-1,hx+dx+1,52,59,hz+dz-1,hz+dz+1,"quartz_pillar")
+            put(hx+dx,60,hz+dz,"sea_lantern")
+    # A glazed lantern cupola, with a stepped crown.
+    cub(hx-8,hx+8,59,59,hz-8,hz+8,"dark_prismarine")
+    cub(hx-6,hx+6,60,65,hz-6,hz+6,"light_blue_stained_glass")
+    cub(hx-8,hx+8,66,68,hz-8,hz+8,"oxidized_copper")
+    cub(hx-4,hx+4,69,73,hz-4,hz+4,"sea_lantern")
+    put(hx,74,hz,"amethyst_block")
+# Event and community pavilions receive lantern domes and roof gardens.
+for hx,hz in [(136,42),(136,232)]:
+    for r,y,mat in [(19,59,"prismarine_bricks"),(15,62,"oxidized_copper"),(11,65,"dark_prismarine"),(7,68,"cyan_concrete")]:
+        ring(hx,hz,r,y,mat,r-2)
+    for angle in range(0,360,45):
+        q=math.radians(angle)
+        px=round(hx+16*math.cos(q));pz=round(hz+16*math.sin(q))
+        cub(px-1,px+1,58,66,pz-1,pz+1,"quartz_pillar")
+        put(px,67,pz,"sea_lantern")
+    cub(hx-4,hx+4,69,74,hz-4,hz+4,"light_blue_stained_glass")
+    cub(hx-2,hx+2,75,80,hz-2,hz+2,"sea_lantern")
+    put(hx,81,hz,"amethyst_block")
+# Glass skybridges connect upper district roofs without turning the lobby into floating islands.
+# They are supported at both ends and run over the planted avenues.
+for x1,x2,z in [(91,181,67),(91,181,207)]:
+    cub(x1,x2,48,49,z-3,z+3,"dark_prismarine")
+    cub(x1,x2,50,50,z-2,z+2,"light_blue_stained_glass")
+    for x in range(x1,x2+1,6):
+        cub(x,x,51,54,z-3,z+3,"quartz_pillar")
+        put(x,55,z,"sea_lantern")
+    for x in (x1,x2):
+        cub(x-2,x+2,46,56,z-5,z+5,"prismarine_bricks")
+for z1,z2,x in [(91,183,67),(91,183,205)]:
+    cub(x-3,x+3,48,49,z1,z2,"dark_prismarine")
+    cub(x-2,x+2,50,50,z1,z2,"cyan_stained_glass")
+    for z in range(z1,z2+1,6):
+        cub(x-3,x+3,51,54,z,z,"quartz_pillar")
+        put(x,55,z,"sea_lantern")
+    for z in (z1,z2):
+        cub(x-5,x+5,46,56,z-2,z+2,"prismarine_bricks")
+# Grand entry stair, split landings, balustrades and flanking garden walls.
+for side in (-1,1):
+    xbase=136+side*31
+    for step in range(18):
+        y=5+step
+        z=257-step*2
+        cub(xbase-5,xbase+5,y,y,z-1,z+1,"smooth_quartz")
+        put(xbase-side*7,y+1,z,"sea_lantern")
+    for y in range(7,38,3):
+        cub(xbase+side*9,xbase+side*10,y,y+2,226,260,"stone_brick_wall")
+        put(xbase+side*9,y+3,243,"lantern")
+# Decorative bridges and archways along the north/south and east/west promenades.
+for z in (91,183):
+    for x in range(104,169,8):
+        cub(x-1,x+1,7,25,z-1,z+1,"quartz_pillar")
+        cub(x-3,x+3,26,28,z-2,z+2,"dark_prismarine")
+        put(x,29,z,"sea_lantern")
+for x in (91,181):
+    for z in range(104,169,8):
+        cub(x-1,x+1,7,25,z-1,z+1,"quartz_pillar")
+        cub(x-2,x+2,26,28,z-3,z+3,"dark_prismarine")
+        put(x,29,z,"sea_lantern")
+# Dense but deliberate streetscape: planter benches, bollards, lamp standards and notice plinths.
+for z in range(24,252,12):
+    for x in (108,164):
+        cub(x-3,x+3,6,7,z-2,z+2,"spruce_planks")
+        cub(x-2,x+2,8,9,z-1,z+1,"moss_block")
+        for dx in (-3,3):
+            cub(x+dx,x+dx,6,10,z-2,z+2,"quartz_pillar")
+        cub(x,x,10,16,z,z,"iron_bars")
+        put(x,17,z,"lantern")
+for x in range(24,252,12):
+    for z in (108,164):
+        cub(x-3,x+3,6,7,z-2,z+2,"spruce_planks")
+        cub(x-2,x+2,8,9,z-1,z+1,"moss_block")
+        cub(x,x,10,16,z,z,"iron_bars")
+        put(x,17,z,"lantern")
+# Four themed garden courts with layered beds, pergolas, greenhouses and water channels.
+for gx,gz in [(34,34),(238,34),(34,240),(238,240)]:
+    for r,y,mat in [(20,5,"moss_block"),(16,6,"polished_diorite"),(12,7,"prismarine_bricks")]:
+        ring(gx,gz,r,y,mat,r-2)
+    # greenhouse pavilion
+    cub(gx-7,gx+7,8,8,gz-7,gz+7,"spruce_planks")
+    for xx in (gx-7,gx+7):
+        for zz in (gz-7,gz+7):
+            cub(xx,xx,9,18,zz,zz,"quartz_pillar")
+    cub(gx-6,gx+6,10,17,gz-7,gz-7,"light_blue_stained_glass")
+    cub(gx-6,gx+6,10,17,gz+7,gz+7,"light_blue_stained_glass")
+    cub(gx-7,gx-7,10,17,gz-6,gz+6,"cyan_stained_glass")
+    cub(gx+7,gx+7,10,17,gz-6,gz+6,"cyan_stained_glass")
+    cub(gx-8,gx+8,18,19,gz-8,gz+8,"dark_prismarine")
+    cub(gx-5,gx+5,20,20,gz-5,gz+5,"glass")
+    for dx in (-4,4):
+        for dz in (-4,4):
+            cub(gx+dx-1,gx+dx+1,9,11,gz+dz-1,gz+dz+1,"moss_block")
+            put(gx+dx,12,gz+dz,"sea_lantern")
+    # water rills and planted beds
+    for dx in range(-15,16,5):
+        cub(gx+dx,gx+dx,8,8,gz-10,gz-8,"water")
+        cub(gx+dx-1,gx+dx+1,8,8,gz+9,gz+11,"moss_block")
+# More mature tree canopy variation and seasonal ornaments on the promenade.
+for tx,tz in [(22,70),(250,70),(22,204),(250,204),(70,22),(202,22),(70,252),(202,252)]:
+    spruce(tx,tz,5,19,7)
+    for ang in range(0,360,60):
+        q=math.radians(ang)
+        px=round(tx+5*math.cos(q));pz=round(tz+5*math.sin(q))
+        put(px,20,pz,"red_wool")
+        put(px,21,pz,"gold_block")
+# Detailed central Christmas-tree ornaments, tier bands and a starburst crown.
+for y in range(15,47,4):
+    r=max(2,13-(y-10)//3)
+    ring(cx,cz,r,y,"dark_oak_leaves",max(1,r-1))
+    for ang in range(0,360,30):
+        q=math.radians(ang)
+        px=round(cx+(r+1)*math.cos(q));pz=round(cz+(r+1)*math.sin(q))
+        put(px,y,pz,"red_wool" if ang%60==0 else "gold_block")
+        if ang%90==0: put(px,y+1,pz,"sea_lantern")
+for ang in range(0,360,45):
+    q=math.radians(ang)
+    put(cx+round(3*math.cos(q)),48,cz+round(3*math.sin(q)),"glowstone")
+    put(cx+round(5*math.cos(q)),47,cz+round(5*math.sin(q)),"gold_block")
+# A formal arrival forecourt with patterned medallions and low retaining walls.
+for x in range(96,177,8):
+    for z in (248,266):
+        cub(x-2,x+2,5,7,z-2,z+2,"prismarine_bricks")
+        put(x,8,z,"sea_lantern")
+for z in range(246,268,4):
+    for x in (94,178):
+        cub(x,x,5,9,z,z,"quartz_pillar")
+        put(x,10,z,"lantern")
+# Repeated architectural trim around tower shafts; all towers remain within the 132-block selection.
+for tx,tz in [(18,18),(254,18),(18,256),(254,256),(136,16),(136,258),(16,137),(256,137)]:
+    for y in range(60,112,4):
+        ring(tx,tz,7,y,"prismarine_bricks",6)
+        ring(tx,tz,4,y+1,"cyan_concrete",3)
+    for angle in range(0,360,45):
+        q=math.radians(angle)
+        px=round(tx+6*math.cos(q));pz=round(tz+6*math.sin(q))
+        for y in range(65,108,8):
+            put(px,y,pz,"sea_lantern")
+# Add subtle blockwork variation to large flat plaza bands, preventing monotonous surfaces.
+for z in range(12,263,6):
+    for x in range(12,261,6):
+        if (x*7+z*11)%5==0 and ((x-cx)**2+(z-cz)**2)<52**2:
+            put(x,6,z,"calcite")
+        elif (x*3+z*5)%11==0 and min(x,272-x,z,274-z)>12:
+            put(x,5,z,"moss_block")
+
 # Encode palette and Sponge NBT v2. BlockData uses varints, one byte per palette index.
 def nname(s):
     raw=s.encode();return struct.pack(">H",len(raw))+raw
