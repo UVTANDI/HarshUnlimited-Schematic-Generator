@@ -519,6 +519,65 @@ for ang in range(0,360,45):
 # Lower the visual skyline: erase any remaining spires above low rooflines in open public areas.
 # Buildings remain broad, grounded pavilions; no tower silhouettes are generated.
 
+# CHRISTMAS-ONLY THEME PASS: retain the connected plaza footprint and zone positions.
+# Replace the previous green/cyan identity with a classic winter palette.
+for old,new in [
+    ("green_concrete","red_concrete"), ("lime_concrete","red_wool"),
+    ("emerald_block","gold_block"), ("cyan_concrete","red_concrete"),
+    ("cyan_stained_glass","glass"), ("light_blue_stained_glass","glass"),
+    ("moss_block","snow_block"), ("mossy_stone_bricks","stone_bricks"),
+]:
+    A[A==b(old)] = b(new)
+# Red-and-white festive paving accents around the central plaza.
+for z in range(84,191,4):
+    for x in range(84,189,4):
+        if (x-cx)**2+(z-cz)**2 <= 54**2 and (x*3+z)%8==0:
+            put(x,6,z,"red_wool")
+# Four cardinal PvP gateway frames, broad and low.
+for gx,gz,axis in [(136,18,"ns"),(136,256,"ns"),(18,137,"ew"),(255,137,"ew")]:
+    if axis=="ns":
+        cub(gx-13,gx-10,5,17,gz-2,gz+2,"stone_bricks")
+        cub(gx+10,gx+13,5,17,gz-2,gz+2,"stone_bricks")
+        cub(gx-13,gx+13,16,19,gz-2,gz+2,"red_concrete")
+        cub(gx-8,gx+8,7,15,gz-1,gz+1,"glass")
+        for xx in (gx-11,gx+11): put(xx,18,gz,"glowstone")
+    else:
+        cub(gx-2,gx+2,5,17,gz-13,gz-10,"stone_bricks")
+        cub(gx-2,gx+2,5,17,gz+10,gz+13,"stone_bricks")
+        cub(gx-2,gx+2,16,19,gz-13,gz+13,"red_concrete")
+        cub(gx-1,gx+1,7,15,gz-8,gz+8,"glass")
+        for zz in (gz-11,gz+11): put(gx,18,zz,"glowstone")
+# Central shops / NPC boulevard: festive stalls with red awnings.
+for sx in (100,118,154,172):
+    cub(sx-6,sx+6,6,7,126,128,"spruce_planks")
+    cub(sx-6,sx+6,8,8,126,128,"red_wool")
+    for xx in (sx-5,sx+5):
+        cub(xx,xx,6,12,127,127,"spruce_log")
+        put(xx,13,127,"lantern")
+# North-side crates and enchanting/AFK winter commons.
+for sx in (112,136,160):
+    cub(sx-4,sx+4,6,7,42,50,"spruce_planks")
+    cub(sx-3,sx+3,8,10,43,49,"barrel")
+    cub(sx-4,sx+4,11,11,42,50,"red_wool")
+    put(sx,12,46,"glowstone")
+# Festive garlands across the main approaches.
+for z in (76,198):
+    for x in range(92,181,8):
+        put(x,14,z,"glowstone")
+        if x+4<181: put(x+4,13,z,"red_wool")
+for x in (76,196):
+    for z in range(92,181,8):
+        put(x,14,z,"glowstone")
+        if z+4<181: put(x,13,z,"red_wool")
+# Wreaths and gift details at the four corner courts.
+for gx,gz in [(34,34),(238,34),(34,240),(238,240)]:
+    ring(gx,gz,7,7,"spruce_leaves",5)
+    ring(gx,gz,4,8,"red_wool",3)
+    put(gx,9,gz,"gold_block")
+    for dx,dz in [(-5,0),(5,0),(0,-5),(0,5)]:
+        cub(gx+dx-1,gx+dx+1,6,8,gz+dz-1,gz+dz+1,"red_concrete")
+        put(gx+dx,9,gz+dz,"gold_block")
+
 # Encode palette and Sponge NBT v2. BlockData uses varints, one byte per palette index.
 def nname(s):
     raw=s.encode();return struct.pack(">H",len(raw))+raw
