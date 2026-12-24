@@ -34,7 +34,7 @@ for i in range(-22,23):
  for x,z in [(i,-20),(i,20),(-22,i),(22,i)]:
   put(x,2,z,"minecraft:dark_prismarine")
 for i in range(-18,19):
- for x,z in [(x if False else i,-18),(i,18),(-20,i),(20,i)]:
+ for x,z in [(i,-18),(i,18),(-20,i),(20,i)]:
   put(x,3,z,"minecraft:quartz_bricks")
 # Cyan floor guides converge on the information counter
 for z in range(-16,17): put(0,3,z,"minecraft:cyan_stained_glass")
