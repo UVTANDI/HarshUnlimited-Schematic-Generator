@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""HarshUnlimited single-piece Christmas / Green Revolution / Cyan lobby.
+Sponge Schematic v2, 273 x 132 x 275. Coordinates are local 0..272, 0..131, 0..274.
+"""
+from pathlib import Path
+import gzip, struct, math
+import numpy as np
+
+W,H,L = 273,132,275
+OUT = Path("output/HarshUnlimited_Christmas_Green_Revolution_Lobby.schem")
+NAMES = [
+ "minecraft:air","minecraft:stone","minecraft:dirt","minecraft:grass_block",
+ "minecraft:snow_block","minecraft:snow","minecraft:smooth_quartz","minecraft:quartz_bricks",
+ "minecraft:polished_diorite","minecraft:calcite","minecraft:green_concrete","minecraft:lime_concrete",
+ "minecraft:emerald_block","minecraft:moss_block","minecraft:mossy_stone_bricks",
+ "minecraft:spruce_log","minecraft:spruce_leaves","minecraft:dark_oak_leaves",
+ "minecraft:dark_prismarine","minecraft:prismarine","minecraft:cyan_concrete",
+ "minecraft:cyan_stained_glass","minecraft:light_blue_stained_glass","minecraft:sea_lantern",
+ "minecraft:lantern","minecraft:chain","minecraft:red_concrete","minecraft:red_wool",
+ "minecraft:gold_block","minecraft:amethyst_block","minecraft:blue_ice","minecraft:packed_ice",
+ "minecraft:water","minecraft:stone_bricks","minecraft:quartz_pillar","minecraft:iron_bars",
+ "minecraft:glowstone","minecraft:oxidized_copper","minecraft:oak_leaves","minecraft:barrel",
+ "minecraft:bookshelf","minecraft:polished_andesite","minecraft:deepslate_tiles"
+]
+P={n:i for i,n in enumerate(NAMES)}
+A=np.zeros((H,L,W),dtype=np.uint8)
+def b(name): return P["minecraft:"+name]
+def put(x,y,z,name):
+    if 0<=x<W and 0<=y<H and 0<=z<L: A[y,z,x]=b(name)
+def cub(x1,x2,y1,y2,z1,z2,name):
+    x1=max(0,x1);x2=min(W-1,x2);y1=max(0,y1);y2=min(H-1,y2);z1=max(0,z1);z2=min(L-1,z2)
+    if x1<=x2 and y1<=y2 and z1<=z2: A[y1:y2+1,z1:z2+1,x1:x2+1]=b(name)
+def ring(cx,cz,r,y,name,inner=0):
+    zz,xx=np.ogrid[:L,:W]; d=(xx-cx)**2+(zz-cz)**2
+    A[y,(d<=r*r)&(d>=inner*inner)]=b(name)
+def line(x1,z1,x2,z2,y,name,width=1):
+    n=max(abs(x2-x1),abs(z2-z1),1)
+    for i in range(n+1):
+        x=round(x1+(x2-x1)*i/n);z=round(z1+(z2-z1)*i/n)
+        cub(x-width//2,x+(width-1)//2,y,y,z-width//2,z+(width-1)//2,name)
+def box_shell(cx,cz,rx,rz,base,ht,wall="lime_concrete",roof="dark_prismarine",front="south"):
+    x1,x2=cx-rx,cx+rx;z1,z2=cz-rz,cz+rz;top=base+ht
+    cub(x1-2,x2+2,base-2,base-1,z1-2,z2+2,"polished_andesite")
+    cub(x1,x2,base,base,z1,z2,"smooth_quartz")
+    # wall bands with deliberate broad windows
+    for y in range(base+1,top):
+        for x in range(x1,x2+1):
+            if y in (base+1,base+2,top-1) or x in (x1,x2) or (x-x1)%12<2:
+                put(x,y,z1,wall); put(x,y,z2,wall)
+        for z in range(z1,z2+1):
+            if y in (base+1,base+2,top-1) or z in (z1,z2) or (z-z1)%12<2:
+                put(x1,y,z,wall);put(x2,y,z,wall)
+    # glass bays
+    for x in range(x1+3,x2-2,12):
+        cub(x,x+5,base+4,top-3,z1,z1,"light_blue_stained_glass")
+        cub(x,x+5,base+4,top-3,z2,z2,"cyan_stained_glass")
+    for z in range(z1+3,z2-2,12):
+        cub(x1,x1,base+4,top-3,z,z+5,"cyan_stained_glass")
+        cub(x2,x2,base+4,top-3,z,z+5,"light_blue_stained_glass")
+    # four structural piers and roof layers
+    for x in (x1,x2):
+        for z in (z1,z2):
+            cub(x-1,x+1,base,top+5,z-1,z+1,"quartz_pillar")
+            put(x,top+6,z,"sea_lantern")
+    cub(x1-3,x2+3,top,top+2,z1-3,z2+3,roof)
+    cub(x1-2,x2+2,top+3,top+3,z1-2,z2+2,wall)
+    cub(cx-5,cx+5,top+3,top+3,cz-5,cz+5,"light_blue_stained_glass")
+    # entrance opening and portico on south face
+    cub(cx-5,cx+5,base+1,base+11,z2,z2,"air")
+    for x in (cx-7,cx+7): cub(x,x,base,base+13,z2-2,z2,"quartz_pillar")
+    cub(cx-9,cx+9,base+13,base+14,z2-3,z2+1,"sea_lantern")
+    # patterned interior floor
+    for z in range(cz-rz+4,cz+rz-3,8):
+        line(cx-rx+4,z,cx+rx-4,z,base,"green_concrete",2)
+    for dx in (-rx//2,0,rx//2):
+        for dz in (-rz//2,rz//2):
+            cub(cx+dx,cx+dx,top-5,top-3,cz+dz,cz+dz,"chain")
+            put(cx+dx,top-6,cz+dz,"lantern")
+def spruce(cx,cz,base=5,height=24,radius=9):
+    cub(cx-1,cx+1,base,base+height,cz-1,cz+1,"spruce_log")
+    for t in range(6):
+        y=base+3+t*3; r=max(2,radius-t)
+        for dy in range(3):
+            rr=max(1,r-dy)
+            ring(cx,cz,rr,y+dy,"spruce_leaves")
+        for ang in range(0,360,45):
+            x=round(cx+math.cos(math.radians(ang))*r)
+            z=round(cz+math.sin(math.radians(ang))*r)
+            put(x,y+1,z,"snow")
+            if t%2==0: put(round(cx+math.cos(math.radians(ang))*(r-2)),y+1,round(cz+math.sin(math.radians(ang))*(r-2)),"sea_lantern")
+    put(cx,base+height+1,cz,"gold_block")
+    for ang in range(0,360,90):
+        put(cx+2*round(math.cos(math.radians(ang))),base+height+1,cz+2*round(math.sin(math.radians(ang))),"glowstone")
+# Raised landscaped landmass with deep foundation, grass top and snowy perimeter.
+cub(0,W-1,0,1,0,L-1,"deepslate_tiles")
+cub(0,W-1,2,3,0,L-1,"dirt")
+cub(0,W-1,4,4,0,L-1,"grass_block")
+for z in range(L):
+    for x in range(W):
+        edge=min(x,W-1-x,z,L-1-z)
+        if edge<5: put(x,5,z,"snow_block")
+        elif edge<9 and (x*3+z*7)%4==0: put(x,5,z,"moss_block")
+# Central monumental arrival plaza and radial design.
+cx,cz=136,137
+ring(cx,cz,53,5,"polished_andesite")
+ring(cx,cz,50,6,"smooth_quartz")
+ring(cx,cz,46,6,"white_concrete")
+ring(cx,cz,42,6,"green_concrete",39)
+ring(cx,cz,37,6,"cyan_concrete",35)
+ring(cx,cz,33,6,"smooth_quartz")
+ring(cx,cz,28,6,"dark_prismarine",26)
+ring(cx,cz,23,6,"white_concrete")
+ring(cx,cz,18,7,"emerald_block")
+ring(cx,cz,14,8,"snow_block")
+for ang in range(0,360,30):
+    q=math.radians(ang)
+    line(round(cx+20*math.cos(q)),round(cz+20*math.sin(q)),round(cx+49*math.cos(q)),round(cz+49*math.sin(q)),7,"sea_lantern",2)
+# central Christmas tree and stepped plinth
+for r,y,mat in [(12,7,"dark_prismarine"),(9,8,"emerald_block"),(6,9,"snow_block")]: ring(cx,cz,r,y,mat)
+spruce(cx,cz,10,36,13)
+# Four connected game-mode halls, cardinal support buildings and district pavilions.
+box_shell(67,67,24,21,5,21,"lime_concrete","dark_prismarine")
+box_shell(205,67,24,21,5,21,"green_concrete","oxidized_copper")
+box_shell(67,207,24,21,5,21,"green_concrete","dark_prismarine")
+box_shell(205,207,24,21,5,21,"lime_concrete","oxidized_copper")
+# Interior gateway frames (visual placeholders only; actual NPCs/plugin portals configured later)
+for hx,hz in [(67,67),(205,67),(67,207),(205,207)]:
+    for dx in (-12,0,12):
+        x=hx+dx;z=hz+19
+        cub(x-3,x+3,7,19,z,z,"cyan_concrete")
+        cub(x-2,x+2,8,18,z,z,"light_blue_stained_glass")
+        put(x,19,z,"sea_lantern")
+# Northern events pavilion; southern information / leaderboard pavilion.
+box_shell(136,42,30,18,5,25,"emerald_block","oxidized_copper")
+box_shell(136,232,30,18,5,23,"lime_concrete","dark_prismarine")
+# East crates pavilion; west kits pavilion.
+box_shell(237,137,18,28,5,18,"green_concrete","prismarine")
+box_shell(35,137,18,28,5,18,"lime_concrete","dark_prismarine")
+# Four main avenues, broad paving, cyan edge lines, and green median strips.
+for z in range(0,L):
+    cub(130,142,5,5,z,z,"polished_andesite")
+    cub(127,129,5,5,z,z,"cyan_concrete")
+    cub(143,145,5,5,z,z,"cyan_concrete")
+for x in range(W):
+    cub(x,x,5,5,131,143,"polished_andesite")
+    cub(x,x,5,5,128,130,"cyan_concrete")
+    cub(x,x,5,5,144,146,"cyan_concrete")
+# Secondary connectors from plaza to district buildings.
+for hx,hz in [(67,67),(205,67),(67,207),(205,207),(136,42),(136,232),(237,137),(35,137)]:
+    line(cx,cz,hx,hz,5,"smooth_quartz",9)
+    line(cx,cz,hx,hz,6,"green_concrete",2)
+# Courtyard gardens and fountains, ornamental geometry.
+for gx,gz in [(34,34),(238,34),(34,240),(238,240)]:
+    ring(gx,gz,17,5,"moss_block")
+    ring(gx,gz,12,6,"polished_diorite")
+    ring(gx,gz,8,7,"dark_prismarine")
+    cub(gx-3,gx+3,8,8,gz-3,gz+3,"water")
+    cub(gx-1,gx+1,9,11,gz-1,gz+1,"sea_lantern")
+    for ang in range(0,360,90):
+        tx=gx+round(21*math.cos(math.radians(ang)));tz=gz+round(21*math.sin(math.radians(ang)))
+        spruce(tx,tz,5,13,5)
+# Tree-lined promenade and planted strips.
+for z in range(20,260,24):
+    for x in (18,48,94,178,224,254):
+        if (abs(x-cx)<48 and abs(z-cz)<58): continue
+        ring(x,z,5,5,"moss_block",3)
+        spruce(x,z,5,15,5)
+# Tall corner and cardinal towers with green/cyan crowns.
+for tx,tz in [(18,18),(254,18),(18,256),(254,256),(136,16),(136,258),(16,137),(256,137)]:
+    cub(tx-6,tx+6,5,8,tz-6,tz+6,"stone_bricks")
+    for x,z in [(tx-4,tz-4),(tx+4,tz-4),(tx-4,tz+4),(tx+4,tz+4)]:
+        cub(x-1,x+1,9,42,z-1,z+1,"quartz_pillar")
+    cub(tx-7,tx+7,43,46,tz-7,tz+7,"dark_prismarine")
+    cub(tx-5,tx+5,47,50,tz-5,tz+5,"green_concrete")
+    cub(tx-2,tx+2,51,53,tz-2,tz+2,"sea_lantern")
+    cub(tx,tx,54,63,tz,tz,"iron_bars")
+    put(tx,64,tz,"amethyst_block")
+# Monumental southern entrance gate.
+for gx in (108,164):
+    cub(gx-3,gx+3,5,39,259,263,"quartz_pillar")
+    cub(gx-5,gx+5,40,44,258,264,"emerald_block")
+    for y in range(12,38,5): put(gx,y,261,"sea_lantern")
+cub(108,164,39,44,258,264,"dark_prismarine")
+cub(119,153,40,42,258,264,"cyan_concrete")
+for dx in range(-15,16):
+    put(136+dx,45-abs(dx)//4,261,"snow_block")
+# Roof snow caps, planters, and vertical festive spires.
+for bx,bz,rx,rz,top in [(67,67,24,21,28),(205,67,24,21,28),(67,207,24,21,28),(205,207,24,21,28),(136,42,30,18,33),(136,232,30,18,31),(237,137,18,28,26),(35,137,18,28,26)]:
+    for dx in range(-rx+4,rx-2,8):
+        for dz in (-rz+3,rz-3):
+            cub(bx+dx-1,bx+dx+1,top,top,bz+dz-1,bz+dz+1,"snow")
+            put(bx+dx,top+1,bz+dz,"oak_leaves")
+    for yy in range(top+4,top+17,3):
+        put(bx,yy,bz,"sea_lantern" if yy%2 else "iron_bars")
+    put(bx,top+18,bz,"amethyst_block")
+# Christmas baubles and gift plinths around central green.
+for px,pz in [(96,96),(176,96),(96,178),(176,178)]:
+    cub(px-3,px+3,7,11,pz-3,pz+3,"red_concrete")
+    cub(px-4,px+4,6,6,pz-4,pz+4,"gold_block")
+    cub(px-1,px+1,12,14,pz-1,pz+1,"gold_block")
+    put(px,15,pz,"sea_lantern")
+# Seating, lamp posts, signs' physical frames along the promenades.
+for z in range(32,244,16):
+    for x in (112,160):
+        cub(x-2,x+2,6,7,z-1,z+1,"dark_prismarine")
+        cub(x,x,8,13,z,z,"iron_bars")
+        put(x,14,z,"lantern")
+for x in range(32,242,16):
+    for z in (112,160):
+        cub(x-2,x+2,6,7,z-1,z+1,"dark_prismarine")
+        cub(x,x,8,13,z,z,"iron_bars")
+        put(x,14,z,"lantern")
+# Raised green/cyan trim around perimeter and snowy balustrade.
+for x in range(12,261,4):
+    for z in (12,262):
+        put(x,6,z,"mossy_stone_bricks");put(x,7,z,"snow")
+for z in range(12,263,4):
+    for x in (12,260):
+        put(x,6,z,"mossy_stone_bricks");put(x,7,z,"snow")
+# Encode palette and Sponge NBT v2. BlockData uses varints, one byte per palette index.
+def nname(s):
+    raw=s.encode();return struct.pack(">H",len(raw))+raw
+def tag(t,n,p): return bytes([t])+nname(n)+p
+def itag(n,v): return tag(3,n,struct.pack(">i",v))
+def stag(n,v): return tag(2,n,struct.pack(">h",v))
+def barray(n,v): return tag(7,n,struct.pack(">i",len(v))+v)
+def iarray(n,vals): return tag(11,n,struct.pack(">i",len(vals))+b"".join(struct.pack(">i",v) for v in vals))
+pal=bytearray()
+for name,idx in P.items(): pal+=tag(3,name,struct.pack(">i",idx))
+pal.append(0)
+# palette max <128, so all indices are valid single-byte varints.
+blockdata=A.reshape(-1).tobytes()
+root=bytearray()
+root+=itag("Version",2)+itag("DataVersion",4903)
+root+=stag("Width",W)+stag("Height",H)+stag("Length",L)
+root+=itag("PaletteMax",len(NAMES))
+root+=tag(10,"Palette",bytes(pal))
+root+=barray("BlockData",blockdata)
+root+=iarray("Offset",[0,0,0])
+root.append(0)
+raw=b"\x0a"+nname("Schematic")+bytes(root)
+OUT.parent.mkdir(parents=True,exist_ok=True)
+OUT.write_bytes(gzip.compress(raw,compresslevel=6))
+occupied=int(np.count_nonzero(A))
+print(f"Created {OUT}")
+print(f"Dimensions: {W} x {H} x {L}")
+print(f"Palette entries: {len(NAMES)}")
+print(f"Non-air blocks: {occupied:,}")
+print(f"Raw block volume: {A.size:,}; BlockData bytes: {len(blockdata):,}")
+print(f"Compressed size: {OUT.stat().st_size:,} bytes")
