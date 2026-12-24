@@ -10,6 +10,7 @@ on:
         options:
           - module_02
           - module_05
+          - module_06
 
 permissions:
   contents: read
@@ -30,6 +31,9 @@ jobs:
       - name: Generate Module 05
         if: inputs.module == 'module_05'
         run: python generator/crates_plaza.py
+      - name: Generate Module 06
+        if: inputs.module == 'module_06'
+        run: python generator/info_leaderboards_plaza.py
       - name: Upload schematic artifact
         uses: actions/upload-artifact@v4
         with:
