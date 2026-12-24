@@ -11,6 +11,7 @@ on:
           - module_02
           - module_05
           - module_06
+          - module_07
 
 permissions:
   contents: read
@@ -34,6 +35,9 @@ jobs:
       - name: Generate Module 06
         if: inputs.module == 'module_06'
         run: python generator/info_leaderboards_plaza.py
+      - name: Generate Module 07
+        if: inputs.module == 'module_07'
+        run: python generator/kits_pavilion.py
       - name: Upload schematic artifact
         uses: actions/upload-artifact@v4
         with:
