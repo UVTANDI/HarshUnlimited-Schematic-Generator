@@ -217,6 +217,108 @@ for x in range(12,261,4):
 for z in range(12,263,4):
     for x in (12,260):
         put(x,6,z,"mossy_stone_bricks");put(x,7,z,"snow")
+
+# VERTICAL EXPANSION: upper galleries, lantern crowns, buttresses and roof gardens.
+# Second-storey wings on the four mode halls create a genuinely multi-level silhouette.
+for hx,hz,wall,roof in [
+    (67,67,"lime_concrete","dark_prismarine"),
+    (205,67,"green_concrete","oxidized_copper"),
+    (67,207,"green_concrete","dark_prismarine"),
+    (205,207,"lime_concrete","oxidized_copper")
+]:
+    box_shell(hx,hz,18,15,31,18,wall,roof)
+    # Upper clerestory glazing and corner buttresses.
+    for dx in (-13,-7,0,7,13):
+        for dz in (-12,12):
+            cub(hx+dx,hx+dx,35,45,hz+dz,hz+dz,"light_blue_stained_glass")
+    for dx in (-15,15):
+        for dz in (-12,12):
+            cub(hx+dx-1,hx+dx+1,29,54,hz+dz-1,hz+dz+1,"quartz_pillar")
+    # Roof terrace balustrade and planted corners.
+    cub(hx-19,hx+19,50,51,hz-16,hz+16,"dark_prismarine")
+    for dx in (-14,14):
+        for dz in (-11,11):
+            cub(hx+dx-2,hx+dx+2,52,54,hz+dz-2,hz+dz+2,"moss_block")
+            put(hx+dx,55,hz+dz,"sea_lantern")
+# Add second-level belvederes to the event and information pavilions.
+for hx,hz,wall,roof in [
+    (136,42,"emerald_block","oxidized_copper"),
+    (136,232,"lime_concrete","dark_prismarine")
+]:
+    box_shell(hx,hz,23,13,34,20,wall,roof)
+    for dx in (-17,-9,0,9,17):
+        cub(hx+dx-1,hx+dx+1,56,58,hz-10,hz+10,"cyan_concrete")
+        cub(hx+dx,hx+dx,59,68,hz-10,hz+10,"iron_bars")
+        put(hx+dx,69,hz,"sea_lantern")
+# Taller landmark towers: broad stepped bases, illuminated shafts, balconies and crowns.
+for tx,tz in [(18,18),(254,18),(18,256),(254,256),(136,16),(136,258),(16,137),(256,137)]:
+    cub(tx-8,tx+8,54,57,tz-8,tz+8,"polished_andesite")
+    for y in range(58,88):
+        # Four corner columns and alternating inset glass faces.
+        for dx,dz in [(-5,-5),(5,-5),(-5,5),(5,5)]:
+            put(tx+dx,y,tz+dz,"quartz_pillar")
+        if y%6 in (0,1):
+            cub(tx-4,tx+4,y,y,tz-4,tz-4,"cyan_stained_glass")
+            cub(tx-4,tx+4,y,y,tz+4,tz+4,"light_blue_stained_glass")
+            cub(tx-4,tx-4,y,y,tz-3,tz+3,"cyan_stained_glass")
+            cub(tx+4,tx+4,y,y,tz-3,tz+3,"light_blue_stained_glass")
+    for y in (64,73,82,88):
+        ring(tx,tz,8,y,"dark_prismarine",6)
+        ring(tx,tz,5,y+1,"green_concrete",4)
+    cub(tx-7,tx+7,89,92,tz-7,tz+7,"oxidized_copper")
+    cub(tx-5,tx+5,93,97,tz-5,tz+5,"cyan_concrete")
+    cub(tx-2,tx+2,98,102,tz-2,tz+2,"sea_lantern")
+    cub(tx-1,tx+1,103,111,tz-1,tz+1,"iron_bars")
+    put(tx,112,tz,"amethyst_block")
+# Four monumental stair towers at the plaza approaches, with open arch portals.
+for tx,tz in [(136,78),(136,196),(77,137),(195,137)]:
+    cub(tx-8,tx+8,6,8,tz-8,tz+8,"dark_prismarine")
+    for dx in (-6,6):
+        for dz in (-6,6):
+            cub(tx+dx-1,tx+dx+1,9,61,tz+dz-1,tz+dz+1,"quartz_pillar")
+    for y in range(18,60,8):
+        cub(tx-8,tx+8,y,y+1,tz-8,tz+8,"polished_andesite")
+        cub(tx-6,tx+6,y+2,y+2,tz-6,tz+6,"cyan_concrete")
+    cub(tx-9,tx+9,62,65,tz-9,tz+9,"dark_prismarine")
+    cub(tx-6,tx+6,66,69,tz-6,tz+6,"oxidized_copper")
+    cub(tx-2,tx+2,70,77,tz-2,tz+2,"sea_lantern")
+    put(tx,78,tz,"amethyst_block")
+# Vertical Christmas light strings between high landmarks and the central avenues.
+for tx,tz in [(18,18),(254,18),(18,256),(254,256)]:
+    for y in range(12,82,3):
+        put(tx,y,tz,"sea_lantern")
+    line(tx,tz,136,137,7,"cyan_concrete",1)
+# Multi-tier central plaza obelisks and raised garden terraces.
+for tx,tz in [(101,137),(171,137),(136,102),(136,172)]:
+    ring(tx,tz,9,6,"moss_block",7)
+    ring(tx,tz,6,7,"smooth_quartz",5)
+    cub(tx-3,tx+3,8,12,tz-3,tz+3,"dark_prismarine")
+    cub(tx-2,tx+2,13,31,tz-2,tz+2,"quartz_pillar")
+    for y in range(16,31,4):
+        ring(tx,tz,5,y,"cyan_concrete",4)
+    cub(tx-4,tx+4,32,34,tz-4,tz+4,"oxidized_copper")
+    cub(tx-2,tx+2,35,42,tz-2,tz+2,"sea_lantern")
+    put(tx,43,tz,"amethyst_block")
+# Interior floors, balcony bands and stair-like stepped seating inside major halls.
+for hx,hz in [(67,67),(205,67),(67,207),(205,207),(136,42),(136,232)]:
+    for y in (15,24,33,42):
+        cub(hx-14,hx+14,y,y,hz-12,hz+12,"polished_andesite")
+        for dx in range(-12,13,4):
+            put(hx+dx,y+1,hz-12,"sea_lantern")
+            put(hx+dx,y+1,hz+12,"sea_lantern")
+    for step in range(12):
+        cub(hx-12+step,hx-9+step,6+step,6+step,hz+8,hz+12,"smooth_quartz")
+# Additional layered roof cornices and snow-highlighted parapets.
+for hx,hz,rx,rz,yy in [
+    (67,67,18,15,51),(205,67,18,15,51),(67,207,18,15,51),(205,207,18,15,51),
+    (136,42,23,13,57),(136,232,23,13,57)
+]:
+    cub(hx-rx-2,hx+rx+2,yy,yy+1,hz-rz-2,hz+rz+2,"dark_prismarine")
+    cub(hx-rx,hx+rx,yy+2,yy+2,hz-rz,hz+rz,"snow_block")
+    for dx in range(-rx,rx+1,4):
+        put(hx+dx,yy+3,hz-rz,"sea_lantern")
+        put(hx+dx,yy+3,hz+rz,"sea_lantern")
+
 # Encode palette and Sponge NBT v2. BlockData uses varints, one byte per palette index.
 def nname(s):
     raw=s.encode();return struct.pack(">H",len(raw))+raw
